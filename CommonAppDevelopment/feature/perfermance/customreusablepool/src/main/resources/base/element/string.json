@@ -1,6 +1,10 @@
 {
   "string": [
     {
+      "name": "customreusablepool_shared_desc",
+      "value": "description"
+    },
+    {
       "name": "customreusablepool_percent_100",
       "value": "100%"
     },{

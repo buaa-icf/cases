@@ -2,7 +2,7 @@
   "module": {
     "name": "customreusablepool",
     "type": "har",
-    "description": "$string:shared_desc",
+    "description": "$string:customreusablepool_shared_desc",
     "deviceTypes": [
       "phone",
       "tablet",

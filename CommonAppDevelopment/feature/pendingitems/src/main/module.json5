@@ -2,7 +2,7 @@
   "module": {
     "name": "pendingitems",
     "type": "har",
-    "description": "$string:shared_desc",
+    "description": "$string:pendingitems_shared_desc",
     "deviceTypes": [
       "phone",
       "tablet",
