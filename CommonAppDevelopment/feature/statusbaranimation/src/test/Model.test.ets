@@ -1,4 +1,5 @@
 import { describe, it, expect } from '@ohos/hypium';
+import { LIST_DATA } from '../main/ets/mock/Mock';
 import { Model } from '../main/ets/model/Model';
 
 export default function modelTest() {
@@ -65,6 +66,47 @@ export default function modelTest() {
       expect(model.collections).assertEqual(0);
       expect(model.isCollection).assertEqual(false);
       expect(model.type).assertEqual(0);
+    });
+
+    it('to_string_uses_model_id_and_title', 0, () => {
+      const model: Model = new Model(
+        7,
+        $r('app.media.status_bar_animation_picture0'),
+        'Readable Title',
+        'Readable Content',
+        1,
+        2,
+        false,
+        3,
+        true,
+        4
+      );
+
+      expect(model.toString()).assertEqual('7  Readable Title');
+    });
+
+    it('list_data_builds_models_consumed_by_status_bar_page', 0, () => {
+      expect(LIST_DATA.length).assertEqual(14);
+
+      const firstItem: Model = LIST_DATA[0];
+      const lastItem: Model = LIST_DATA[LIST_DATA.length - 1];
+
+      expect(firstItem.id).assertEqual(0);
+      expect(firstItem.views).assertEqual(66);
+      expect(firstItem.likes).assertEqual(23);
+      expect(firstItem.isLike).assertEqual(true);
+      expect(firstItem.collections).assertEqual(66);
+      expect(firstItem.isCollection).assertEqual(false);
+      expect(firstItem.type).assertEqual(2);
+
+      expect(lastItem.id).assertEqual(13);
+      expect(lastItem.views).assertEqual(54);
+      expect(lastItem.likes).assertEqual(15);
+      expect(lastItem.isLike).assertEqual(true);
+      expect(lastItem.collections).assertEqual(32);
+      expect(lastItem.isCollection).assertEqual(false);
+      expect(lastItem.type).assertEqual(2);
+      expect(lastItem.toString()).assertEqual(lastItem.id.toString() + '  ' + lastItem.title);
     });
   });
 }
