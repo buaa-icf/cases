@@ -1,5 +1,6 @@
 import { describe, it, expect } from '@ohos/hypium';
 import { NewsCommentData, NewsCommentModel } from '../main/ets/model/NewsCommentModel';
+import { mockData } from '../main/ets/mock/NewsDetailData';
 
 export default function newsCommentModelTest() {
   describe('NewsCommentModelTest', () => {
@@ -66,6 +67,56 @@ export default function newsCommentModelTest() {
       expect(model.commentTime.getTime()).assertEqual(commentTime.getTime());
       expect(model.replyList.totalCount()).assertEqual(1);
       expect(model.replyList.getData(0)).assertEqual(nestedReply);
+    });
+
+    it('mock_data_builds_news_comment_models_used_by_pages', 0, () => {
+      const commentList: NewsCommentData = mockData();
+
+      expect(commentList.totalCount()).assertEqual(8);
+
+      const firstComment: NewsCommentModel = commentList.getData(0);
+      const lastComment: NewsCommentModel = commentList.getData(7);
+
+      expect(firstComment.id).assertEqual('1');
+      expect(firstComment.replyId).assertEqual('');
+      expect(firstComment.replyUser).assertEqual('');
+      expect(firstComment.replyList.totalCount()).assertEqual(0);
+      expect(commentList.getParentData('1')).assertEqual(firstComment);
+
+      expect(lastComment.id).assertEqual('9');
+      expect(commentList.getParentData('missing')).assertEqual(null);
+    });
+
+    it('news_comment_data_keeps_insert_order_after_front_insert', 0, () => {
+      const commentList: NewsCommentData = new NewsCommentData();
+      const firstComment: NewsCommentModel = new NewsCommentModel(
+        'first-news',
+        'avatar-first',
+        'First User',
+        '',
+        '',
+        'first news text',
+        new Date('2026-02-01T00:00:00.000Z'),
+        new NewsCommentData()
+      );
+      const frontComment: NewsCommentModel = new NewsCommentModel(
+        'front-news',
+        'avatar-front',
+        'Front User',
+        'first-news',
+        'First User',
+        'front news text',
+        new Date('2026-02-02T00:00:00.000Z'),
+        new NewsCommentData()
+      );
+
+      commentList.pushData(firstComment);
+      commentList.addDataFirst(frontComment);
+
+      expect(commentList.totalCount()).assertEqual(2);
+      expect(commentList.getData(0)).assertEqual(frontComment);
+      expect(commentList.getData(1)).assertEqual(firstComment);
+      expect(commentList.getParentData('front-news')).assertEqual(frontComment);
     });
   });
 }
